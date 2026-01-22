@@ -1,0 +1,19 @@
+# Защита конфигурационных файлов
+<FilesMatch "^(\.env|config\.php)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Защита от просмотра директорий
+Options -Indexes
+
+# Защита от выполнения PHP в директории uploads
+<Directory "img/uploads">
+    php_flag engine off
+</Directory>
+
+# Защита файлов connect.php
+<FilesMatch "connect\.php$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

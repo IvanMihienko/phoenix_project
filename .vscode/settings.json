@@ -1,0 +1,14 @@
+{
+    "php.validate.executablePath": "/usr/bin/php",
+    "php.suggest.basic": false,
+    "intelephense.files.maxSize": 5000000,
+    "intelephense.files.exclude": [
+        "**/node_modules/**",
+        "**/vendor/**"
+    ],
+    "files.associations": {
+        "*.php": "php"
+    },
+    "editor.formatOnSave": false,
+    "intelephense.format.enable": false
+}
