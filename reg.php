@@ -9,7 +9,6 @@
   <body>
     <?php
       require 'functions/session_init.php';
-      require 'functions/csrf.php';
       
       $error_text = '';
       $login_false = $_GET['login_false'] ?? '';
@@ -20,9 +19,6 @@
         if($login_false == 'login') {
           $error_text = 'Пользователь с таким логином уже существует';
         }
-        if($login_false == 'security') {
-          $error_text = 'Ошибка безопасности. Обновите страницу и попробуйте снова.';
-        }
         if($login_false == 'validation') {
           $error_text = 'Пожалуйста, заполните все обязательные поля.';
         }
@@ -30,7 +26,6 @@
           $error_text = 'Произошла ошибка при регистрации. Попробуйте позже.';
         }
       }
-      $csrf_token = generateCsrfToken();
     ?>
     <div class="section-login">
       <div class="container">
@@ -42,7 +37,6 @@
               <p class="error-form" style="color: red; margin: 0 0 20px;"><?php echo $error_text;?></p>
 
               <form action="functions/registration.php" method="post">
-                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrf_token, ENT_QUOTES, 'UTF-8'); ?>">
                 <p class="input-label">Эл. почта</p>
                 <input type="email" name="user_mail" class="form-input" required>
                 <p class="input-label">Имя</p>

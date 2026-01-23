@@ -9,7 +9,6 @@
   <body>
     <?php
       require 'functions/session_init.php';
-      require 'functions/csrf.php';
       
       if(empty($_SESSION['user']) || (isset($_SESSION['user']['active']) && $_SESSION['user']['active'] == 0)):
     ?>
@@ -29,11 +28,7 @@
         if($login_false == 'active') {
           $error_text = 'У Вас больше нет доступа. Обратитесь к администратору';
         }
-        if($login_false == 'security') {
-          $error_text = 'Ошибка безопасности. Обновите страницу и попробуйте снова.';
-        }
       }
-      $csrf_token = generateCsrfToken();
     ?>
     <div class="section-login">
       <div class="container">
@@ -43,7 +38,6 @@
               <p class="form-title">Вход в систему</p>
               <p class="error-form" style="color: red; margin: 0 0 20px;"><?php echo $error_text;?></p>
               <form action="functions/auth.php" method="post">
-                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrf_token, ENT_QUOTES, 'UTF-8'); ?>">
                 <p class="input-label">Эл. почта</p>
                 <input type="email" name="user_mail" class="form-input" required>
                 <div class="input-label">Пароль</div>

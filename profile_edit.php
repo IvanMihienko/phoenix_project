@@ -101,13 +101,7 @@
           </div>
         </div>
         
-        <?php
-          require 'functions/csrf.php';
-          $csrf_token = generateCsrfToken();
-        ?>
         <form action="functions/edit_profile.php" method="post" enctype="multipart/form-data">
-          <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrf_token, ENT_QUOTES, 'UTF-8'); ?>">
-          <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrf_token, ENT_QUOTES, 'UTF-8'); ?>">
           <input type="hidden" name="user_login" value="<?php echo htmlspecialchars($user['login'], ENT_QUOTES, 'UTF-8'); ?>">
           <div class="row main-profile">
             <div class="col-xs-12 col-md-4">
@@ -183,7 +177,6 @@
         </div>
         
         <form action="functions/edit_profile.php" method="post" enctype="multipart/form-data">
-          <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrf_token, ENT_QUOTES, 'UTF-8'); ?>">
           <input type="hidden" name="user_login" value="<?php echo $_SESSION['user']['login'] ?>">
           <div class="row main-profile">
             <div class="col-xs-12 col-md-4">

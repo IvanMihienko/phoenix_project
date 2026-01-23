@@ -1,16 +1,6 @@
 <?php 
 	require "session_init.php";
 	require "validate.php";
-	require "csrf.php";
-	
-	// Проверка CSRF токена
-	if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-		$token = $_POST['csrf_token'] ?? '';
-		if (!validateCsrfToken($token)) {
-			header('Location: ../reg.php?login_false=security');
-			exit();
-		}
-	}
 	
 	// Валидация входных данных
 	$user_mail = validateInput($_POST['user_mail'] ?? '', 'email');
