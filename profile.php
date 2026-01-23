@@ -92,63 +92,9 @@
             </div>
             <p class="main-profile__title">Жизни:</p>
             <?php
-              require 'functions/connect.php';
-              $user_login = $user['login'];
-              $male = $user['male'];
-              $day = date("j");
-              $month = date("n");
-              $hearts = 3;
-              $good = 0;
-              $result = $mysql->query("SELECT * FROM `lessons` WHERE (`male`='$male') and (`time`='18')");
-              foreach($result as $item){
-                if($month > $item['month']){
-                  $lesson_id = $item['id'];
-                  $result2 = $mysql->query("SELECT * FROM `reviews` WHERE (`lesson`='$lesson_id') and (`login`='$user_login')");
-                  $reviews = $result2->fetch_assoc();
-                  if(empty($reviews)){
-                    $hearts = $hearts - 1;
-                  }
-                  else {
-                    foreach($result2 as $item){
-                      if($item['result'] == 1){
-                        $good = $good + 1;
-                      }
-                    }
-                    if($good == 0){
-                      $hearts = $hearts - 1;
-                    }
-                    $good = 0;
-                  }
-                }
-                if($month == $item['month']){
-                  if($day > $item['day']){
-                    $lesson_id = $item['id'];
-                    $result2 = $mysql->query("SELECT * FROM `reviews` WHERE (`lesson`='$lesson_id') and (`login`='$user_login')");
-                    $reviews = $result2->fetch_assoc();
-                    if(empty($reviews)){
-                      $hearts = $hearts - 1;
-                    }
-                    else {
-                      foreach($result2 as $item){
-                        if($item['result'] == 1){
-                          $good = $good + 1;
-                        }
-                      }
-                      if($good == 0){
-                        $hearts = $hearts - 1;
-                      }
-                      $good = 0;
-                    }
-                  }
-                }
-              }
-              if($hearts < 0){
-                $hearts = 0;
-              }
-              if($hearts > 3){
-                $hearts = 3;
-              }
-              $mysql->query("UPDATE `users` SET `hearts`='$hearts' WHERE `login`='$user_login'");
+              // Hearts больше не тратятся автоматически
+              // Значение берется из БД и отображается как есть
+              // Изменение hearts возможно только администратором вручную
             ?>
             <div class="heart-items" data-heart="<?php echo $user['hearts'] ?>">
               <div class="heart-img">
