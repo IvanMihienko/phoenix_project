@@ -100,7 +100,7 @@
                   $lesson_id = $item['id'];
                   $result2 = $mysql->query("SELECT * FROM `reviews` WHERE (`lesson`='$lesson_id') and (`login`='$user_login')");
                   $reviews = $result2->fetch_assoc();
-                  if(count($reviews) == 0){
+                  if(empty($reviews)){
                     $hearts = $hearts - 1;
                   }
                   else {
@@ -120,7 +120,7 @@
                     $lesson_id = $item['id'];
                     $result2 = $mysql->query("SELECT * FROM `reviews` WHERE (`lesson`='$lesson_id') and (`login`='$user_login')");
                     $reviews = $result2->fetch_assoc();
-                    if(count($reviews) == 0){
+                    if(empty($reviews)){
                       $hearts = $hearts - 1;
                     }
                     else {

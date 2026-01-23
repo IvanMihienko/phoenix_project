@@ -8,15 +8,15 @@
   </head>
   <body>
       <?php
-        session_start();
-        if(!$_SESSION['user']):
+        require 'functions/session_init.php';
+        if(empty($_SESSION['user'])):
       ?>
 
       <!-- СЕССИИ НЕТ -->
 
       <?php
         $error_text = '';
-        $login_false = $_GET['login_false'];
+        $login_false = $_GET['login_false'] ?? '';
         if(!empty($login_false)){
           if($login_false == 'email') {
             $error_text = 'Неверный E-mail';

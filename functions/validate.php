@@ -45,3 +45,14 @@ function validateInput($data, $type = 'string') {
 function e($string) {
     return htmlspecialchars($string, ENT_QUOTES, 'UTF-8');
 }
+
+/**
+ * Безопасная проверка массива/результата запроса на пустоту
+ * Заменяет count($var) == 0 для предотвращения ошибок с null
+ * 
+ * @param mixed $value Значение для проверки (может быть массив, null, false)
+ * @return bool true если значение пустое или null
+ */
+function isEmpty($value) {
+    return empty($value);
+}

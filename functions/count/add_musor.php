@@ -25,7 +25,7 @@
 
 	$result = $mysql->query("SELECT * FROM `counter_review` WHERE (`login`='$user_login') and (`month`='$month') and (`day`='$day')");
 	$reviews = $result->fetch_assoc();
-	if(count($reviews) == 0){
+	if(empty($reviews)){
 		$mysql->query("INSERT INTO `counter_review` (`login`, `month`, `day`, `musor`) VALUES ('$user_login', '$month', '$day', '$musor')");
 	}
 	else {
